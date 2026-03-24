@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de LIBRAS - LibrasIA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <nav class="glass sticky top-0 z-50 p-4 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-handshake text-3xl text-yellow-400"></i>
+                <h1 class="text-2xl font-bold">Libras<span class="text-yellow-400">IA</span></h1>
+            </div>
+            <a href="../../index.html" class="bg-yellow-400 text-gray-900 px-6 py-2 rounded-full font-semibold hover:bg-yellow-500 transition">Voltar</a>
+        </div>
+    </nav>
+
+    <section class="py-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-8">Quiz de <span class="text-yellow-400">LIBRAS</span></h2>
+            <p class="text-xl mb-8">Teste seus conhecimentos!</p>
+            <div id="quizArea" class="bg-white/20 p-8 rounded-3xl glass">
+                <h3 id="question" class="text-2xl font-bold mb-6">Qual é o sinal para "Obrigado"?</h3>
+                <div class="space-y-4 mb-6">
+                    <button onclick="checkQuizAnswer(0)" class="w-full bg-blue-500 hover:bg-blue-600 p-4 rounded-2xl text-white font-bold text-left">A) Polegar para cima</button>
+                    <button onclick="checkQuizAnswer(1)" class="w-full bg-blue-500 hover:bg-blue-600 p-4 rounded-2xl text-white font-bold text-left">B) Mão aberta</button>
+                    <button onclick="checkQuizAnswer(2)" class="w-full bg-blue-500 hover:bg-blue-600 p-4 rounded-2xl text-white font-bold text-left">C) Punho fechado</button>
+                </div>
+                <p id="quizFeedback" class="text-lg"></p>
+                <button onclick="nextQuestion()" class="mt-4 bg-yellow-400 text-gray-900 px-6 py-2 rounded-full font-semibold">Próxima Pergunta</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const questions = [
+            { q: 'Qual é o sinal para "Obrigado"?', options: ['Polegar para cima', 'Mão aberta', 'Punho fechado'], correct: 0 },
+            { q: 'Como se diz "Olá" em LIBRAS?', options: ['Mão na testa', 'Mão no peito', 'Mão na boca'], correct: 1 },
+            { q: 'O sinal para "Adeus" é:', options: ['Mão balançando', 'Dedos cruzados', 'Polegar para baixo'], correct: 0 }
+        ];
+        let currentQuestion = 0;
+        let quizScore = 0;
+
+        function checkQuizAnswer(answer) {
+            if (answer === questions[currentQuestion].correct) {
+                document.getElementById('quizFeedback').innerHTML = '✅ Correto!';
+                quizScore++;
+            } else {
+                document.getElementById('quizFeedback').innerHTML = '❌ Errado! A resposta certa é: ' + questions[currentQuestion].options[questions[currentQuestion].correct];
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion = (currentQuestion + 1) % questions.length;
+            document.getElementById('question').innerHTML = questions[currentQuestion].q;
+            document.getElementById('quizFeedback').innerHTML = '';
+            // Update options
+            const buttons = document.querySelectorAll('#quizArea button');
+            buttons.forEach((btn, i) => {
+                btn.innerHTML = String.fromCharCode(65 + i) + ') ' + questions[currentQuestion].options[i];
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: librasia
+    env: static
+    buildCommand: echo "Static site ready"
+    publish: .          # <-- ADICIONE ISSO (ponto significa pasta raiz)
+    headers:
+      - path: /*
+        headers:
+          - Cache-Control: public, max-age=300

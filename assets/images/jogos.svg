@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#34c5b3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1f8c74;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="240" fill="url(#grad2)" />
+  <text x="200" y="110" text-anchor="middle" fill="#fff" font-family="Arial" font-size="28" font-weight="bold">JOGOS</text>
+  <text x="200" y="150" text-anchor="middle" fill="#f0f0f0" font-family="Arial" font-size="18">EDUCATIVOS</text>
+  <circle cx="140" cy="170" r="20" fill="#fff" opacity="0.8" />
+  <circle cx="180" cy="190" r="10" fill="#fff" />
+  <rect x="220" y="160" width="40" height="20" fill="#fff" opacity="0.8" rx="5" />
+</svg>

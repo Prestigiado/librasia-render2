@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo de Correspondência - LibrasIA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        * { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <nav class="glass sticky top-0 z-50 p-4 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-handshake text-3xl text-yellow-400"></i>
+                <h1 class="text-2xl font-bold">Libras<span class="text-yellow-400">IA</span></h1>
+            </div>
+            <a href="../../index.html" class="bg-yellow-400 text-gray-900 px-6 py-2 rounded-full font-semibold hover:bg-yellow-500 transition">Voltar</a>
+        </div>
+    </nav>
+
+    <section class="py-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-8">Jogo de Correspondência de <span class="text-yellow-400">Sinais</span></h2>
+            <p class="text-xl mb-8">Clique no sinal correto para a palavra mostrada!</p>
+            <div id="gameArea" class="bg-white/20 p-8 rounded-3xl glass">
+                <h3 id="word" class="text-3xl font-bold mb-6">OBRIGADO</h3>
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <button onclick="checkAnswer('obrigado')" class="sign-button bg-blue-500 hover:bg-blue-600 p-0 rounded-2xl overflow-hidden border-4 border-white">
+                        <img src="../images/obrigado.svg" alt="Obrigado em LIBRAS" class="w-full h-48 object-cover">
+                        <span class="block p-3">Obrigado</span>
+                    </button>
+                    <button onclick="checkAnswer('ola')" class="sign-button bg-blue-500 hover:bg-blue-600 p-0 rounded-2xl overflow-hidden border-4 border-white">
+                        <img src="../images/ola.svg" alt="Olá em LIBRAS" class="w-full h-48 object-cover">
+                        <span class="block p-3">Olá</span>
+                    </button>
+                    <button onclick="checkAnswer('adeus')" class="sign-button bg-blue-500 hover:bg-blue-600 p-0 rounded-2xl overflow-hidden border-4 border-white">
+                        <img src="../images/adeus.svg" alt="Adeus em LIBRAS" class="w-full h-48 object-cover">
+                        <span class="block p-3">Adeus</span>
+                    </button>
+                    <button onclick="checkAnswer('porfavor')" class="sign-button bg-blue-500 hover:bg-blue-600 p-0 rounded-2xl overflow-hidden border-4 border-white">
+                        <img src="../images/porfavor.svg" alt="Por Favor em LIBRAS" class="w-full h-48 object-cover">
+                        <span class="block p-3">Por Favor</span>
+                    </button>
+                </div>
+                <p id="feedback" class="text-lg"></p>
+                <button onclick="nextWord()" class="mt-4 bg-yellow-400 text-gray-900 px-6 py-2 rounded-full font-semibold">Próxima Palavra</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const words = ['OBRIGADO', 'OLÁ', 'ADEUS', 'POR FAVOR'];
+        let currentWord = 0;
+        let score = 0;
+
+        function checkAnswer(answer) {
+            if (answer === words[currentWord].toLowerCase().replace(' ', '')) {
+                document.getElementById('feedback').innerHTML = '✅ Correto!';
+                score++;
+            } else {
+                document.getElementById('feedback').innerHTML = '❌ Errado! Tente novamente.';
+            }
+        }
+
+        function nextWord() {
+            currentWord = (currentWord + 1) % words.length;
+            document.getElementById('word').innerHTML = words[currentWord];
+            document.getElementById('feedback').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
